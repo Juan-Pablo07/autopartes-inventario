@@ -9,6 +9,14 @@ interfaz web permite consultar el inventario, ver el detalle de cada producto,
 agregar productos con foto, revisar el stock bajo y **escanear o imprimir
 etiquetas**.
 
+## Capturas
+
+![Inventario con alertas de stock bajo](docs/capturas/inventario.png)
+
+![Detalle del producto con código de barras](docs/capturas/detalle.png)
+
+![Etiqueta imprimible de 6 x 4 cm](docs/capturas/etiqueta.png)
+
 ## Demo rápida
 
 Para correr la demo desde cero (por ejemplo, después de clonar el repositorio):
