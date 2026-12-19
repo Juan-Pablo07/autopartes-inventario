@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Interior">
+  <rect width="160" height="160" rx="28" fill="#ede9fe"/>
+  <circle cx="80" cy="80" r="54" fill="#ffffff" opacity="0.55"/>
+  <!-- Volante -->
+  <circle cx="80" cy="80" r="38" fill="none" stroke="#6d28d9" stroke-width="9"/>
+  <circle cx="80" cy="80" r="10" fill="#6d28d9"/>
+  <path d="M80 90v18M70 80H46M90 80h24" fill="none" stroke="#6d28d9" stroke-width="9" stroke-linecap="round"/>
+</svg>

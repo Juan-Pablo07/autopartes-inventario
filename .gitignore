@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Base de datos y respaldos
+data/*.db
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Archivos de editor
+.vscode/
+.idea/
+
+# Variables de entorno
+.env
+
+# Fotos subidas por usuarios (se conserva la carpeta con .gitkeep)
+app/static/fotos/*
+!app/static/fotos/.gitkeep

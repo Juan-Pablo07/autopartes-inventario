@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nuevo producto{% endblock %}
+
+{% block contenido %}
+  <p class="ruta"><a href="{{ url_for('inicio') }}">Inventario</a> / Nuevo producto</p>
+
+  <h1>Nuevo producto</h1>
+
+  <form class="panel formulario" method="post" enctype="multipart/form-data"
+        action="{{ url_for('nuevo_producto') }}">
+    <div class="formulario-grid">
+      <label>
+        SKU *
+        <input type="text" name="sku" value="{{ valores.get('sku', '') }}"
+               placeholder="ACC-0002" required>
+      </label>
+
+      <label>
+        Nombre *
+        <input type="text" name="nombre" value="{{ valores.get('nombre', '') }}"
+               placeholder="Tapetes para piso" required>
+      </label>
+
+      <label class="ancho-completo">
+        Descripción
+        <textarea name="descripcion" rows="2"
+                  placeholder="Detalles del producto">{{ valores.get('descripcion', '') }}</textarea>
+      </label>
+
+      <label>
+        Categoría
+        <input type="text" name="categoria" list="lista-categorias"
+               value="{{ valores.get('categoria', '') }}" placeholder="Interior">
+        <datalist id="lista-categorias">
+          {% for categoria in categorias %}
+            <option value="{{ categoria }}"></option>
+          {% endfor %}
+        </datalist>
+      </label>
+
+      <label>
+        Marca
+        <input type="text" name="marca" value="{{ valores.get('marca', '') }}"
+               placeholder="AutoStyle">
+      </label>
+
+      <label class="ancho-completo">
+        Compatibilidad
+        <input type="text" name="compatibilidad"
+               value="{{ valores.get('compatibilidad', '') }}"
+               placeholder="Universal o Toyota Corolla 2014-2019">
+      </label>
+
+      <label class="ancho-completo">
+        Foto (opcional)
+        <input type="file" name="foto"
+               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+        <span class="ayuda">
+          JPG, PNG o WEBP · máximo 2 MB. Si no subes foto, se muestra una imagen según la categoría.
+        </span>
+      </label>
+
+      <label>
+        Precio de costo
+        <input type="number" name="precio_costo" min="0" step="0.01"
+               value="{{ valores.get('precio_costo', '') }}" placeholder="0.00">
+      </label>
+
+      <label>
+        Precio de venta
+        <input type="number" name="precio_venta" min="0" step="0.01"
+               value="{{ valores.get('precio_venta', '') }}" placeholder="0.00">
+      </label>
+
+      <label>
+        Stock actual
+        <input type="number" name="stock_actual" min="0" step="1"
+               value="{{ valores.get('stock_actual', '') }}" placeholder="0">
+      </label>
+
+      <label>
+        Stock mínimo
+        <input type="number" name="stock_minimo" min="0" step="1"
+               value="{{ valores.get('stock_minimo', '') }}" placeholder="0">
+      </label>
+
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="boton">Guardar producto</button>
+      <a class="boton secundario" href="{{ url_for('inicio') }}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

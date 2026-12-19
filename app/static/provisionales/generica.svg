@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Producto sin foto">
+  <rect width="160" height="160" rx="28" fill="#e5e7eb"/>
+  <circle cx="80" cy="80" r="54" fill="#ffffff" opacity="0.55"/>
+  <!-- Caja genérica -->
+  <path d="M52 66h56l10 42H42z" fill="none" stroke="#6b7280" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M64 66V54a16 16 0 0 1 32 0v12" fill="none" stroke="#6b7280" stroke-width="8" stroke-linecap="round"/>
+  <path d="M66 88h28" fill="none" stroke="#6b7280" stroke-width="8" stroke-linecap="round"/>
+</svg>

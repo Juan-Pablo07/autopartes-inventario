@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block titulo %}Stock bajo{% endblock %}
+
+{% block contenido %}
+  <h1>Stock bajo</h1>
+  <p class="subtitulo">Productos que necesitan reposición (stock actual igual o menor al mínimo).</p>
+
+  {% if productos %}
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th class="derecha">Stock</th>
+            <th class="derecha">Mínimo</th>
+            <th class="derecha">Faltante</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for producto in productos %}
+            <tr class="fila-alerta">
+              <td class="sku"><a href="{{ url_for('detalle_producto', sku=producto.sku) }}">{{ producto.sku }}</a></td>
+              <td>
+                <div class="producto-celda">
+                  <img class="miniatura" src="{{ foto_producto(producto) }}"
+                       alt="Foto de {{ producto.nombre }}">
+                  <span>
+                    {{ producto.nombre }}
+                    <span class="etiqueta">Stock bajo</span>
+                  </span>
+                </div>
+              </td>
+              <td>{{ producto.categoria or "—" }}</td>
+              <td class="derecha">{{ producto.stock_actual }}</td>
+              <td class="derecha">{{ producto.stock_minimo }}</td>
+              <td class="derecha">{{ producto.stock_minimo - producto.stock_actual }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vacio">Todo en orden: ningún producto está por debajo del stock mínimo.</p>
+  {% endif %}
+{% endblock %}

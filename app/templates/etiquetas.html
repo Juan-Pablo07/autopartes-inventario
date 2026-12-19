@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Etiquetas{% endblock %}
+
+{% block contenido %}
+  <div class="cabecera-seccion no-imprimir">
+    <div>
+      <h1>Etiquetas para imprimir</h1>
+      <p class="subtitulo">Etiquetas de todos los productos (6 × 4 cm), listas para imprimir en hojas.</p>
+    </div>
+    <button type="button" class="boton" onclick="window.print()">Imprimir etiquetas</button>
+  </div>
+
+  {% if productos %}
+    <div class="cuadricula-etiquetas">
+      {% for producto in productos %}
+        {% include "_etiqueta.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="vacio">Todavía no hay productos para etiquetar.</p>
+  {% endif %}
+{% endblock %}

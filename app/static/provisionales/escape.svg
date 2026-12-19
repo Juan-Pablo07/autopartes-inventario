@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Escape">
+  <rect width="160" height="160" rx="28" fill="#e0f2fe"/>
+  <circle cx="80" cy="80" r="54" fill="#ffffff" opacity="0.55"/>
+  <!-- Tubo de escape con silenciador -->
+  <path d="M34 100h38l12-26h14" fill="none" stroke="#0369a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="58" width="38" height="32" rx="14" fill="none" stroke="#0369a1" stroke-width="8"/>
+  <path d="M128 74h8" fill="none" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M48 84l8-10" fill="none" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+</svg>

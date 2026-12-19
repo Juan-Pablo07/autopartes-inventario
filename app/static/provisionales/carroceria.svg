@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Carrocería">
+  <rect width="160" height="160" rx="28" fill="#fef3c7"/>
+  <circle cx="80" cy="80" r="54" fill="#ffffff" opacity="0.55"/>
+  <!-- Frente de auto con defensa -->
+  <path d="M38 92l10-24c2-5 7-8 12-8h40c5 0 10 3 12 8l10 24" fill="none" stroke="#b45309" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="30" y="90" width="100" height="26" rx="12" fill="none" stroke="#b45309" stroke-width="8"/>
+  <circle cx="52" cy="116" r="7" fill="#b45309"/>
+  <circle cx="108" cy="116" r="7" fill="#b45309"/>
+  <path d="M58 78h44" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+</svg>

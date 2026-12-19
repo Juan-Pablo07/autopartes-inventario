@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inventario{% endblock %}
+
+{% block contenido %}
+  <h1>Inventario</h1>
+
+  <form class="escaner" method="get" action="{{ url_for('escanear') }}">
+    <label for="escanear-codigo">Escanear código</label>
+    <div class="escaner-fila">
+      <input id="escanear-codigo" type="text" name="codigo" autofocus
+             autocomplete="off" placeholder="Escanea el código de barras o escribe el SKU">
+      <button type="submit" class="boton">Ir al producto</button>
+    </div>
+  </form>
+
+  <section class="tarjetas">
+    <article class="tarjeta">
+      <span class="tarjeta-valor">{{ resumen.total_productos }}</span>
+      <span class="tarjeta-etiqueta">Productos</span>
+    </article>
+    <article class="tarjeta">
+      <span class="tarjeta-valor">{{ resumen.unidades }}</span>
+      <span class="tarjeta-etiqueta">Unidades en stock</span>
+    </article>
+    <article class="tarjeta tarjeta-alerta">
+      <span class="tarjeta-valor">{{ resumen.stock_bajo }}</span>
+      <span class="tarjeta-etiqueta">Con stock bajo</span>
+    </article>
+  </section>
+
+  <form class="buscador" method="get" action="{{ url_for('inicio') }}">
+    <input type="search" name="q" value="{{ texto }}"
+           placeholder="Buscar por SKU, nombre, categoría o marca">
+    <button type="submit" class="boton">Buscar</button>
+    {% if texto %}
+      <a class="boton secundario" href="{{ url_for('inicio') }}">Limpiar</a>
+    {% endif %}
+  </form>
+
+  {% if productos %}
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Marca</th>
+            <th class="derecha">Precio</th>
+            <th class="derecha">Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for producto in productos %}
+            {% set bajo = producto.stock_actual <= producto.stock_minimo %}
+            <tr class="{% if bajo %}fila-alerta{% endif %}">
+              <td class="sku"><a href="{{ url_for('detalle_producto', sku=producto.sku) }}">{{ producto.sku }}</a></td>
+              <td>
+                <div class="producto-celda">
+                  <img class="miniatura" src="{{ foto_producto(producto) }}"
+                       alt="Foto de {{ producto.nombre }}">
+                  <span>
+                    {{ producto.nombre }}
+                    {% if bajo %}<span class="etiqueta">Stock bajo</span>{% endif %}
+                  </span>
+                </div>
+              </td>
+              <td>{{ producto.categoria or "—" }}</td>
+              <td>{{ producto.marca or "—" }}</td>
+              <td class="derecha">{{ producto.precio_venta | moneda }}</td>
+              <td class="derecha">{{ producto.stock_actual }} / mín. {{ producto.stock_minimo }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vacio">
+      {% if texto %}
+        No se encontraron productos para "{{ texto }}".
+      {% else %}
+        Todavía no hay productos. Usa "Nuevo producto" para agregar el primero.
+      {% endif %}
+    </p>
+  {% endif %}
+{% endblock %}

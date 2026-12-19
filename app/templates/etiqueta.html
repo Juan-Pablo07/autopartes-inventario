@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etiqueta {{ producto.sku }} | {{ nombre_tienda }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body class="pagina-etiqueta">
+  <div class="barra-etiqueta no-imprimir">
+    <a class="boton secundario" href="{{ url_for('detalle_producto', sku=producto.sku) }}">Volver al producto</a>
+    <button type="button" class="boton" onclick="window.print()">Imprimir</button>
+  </div>
+
+  {% include "_etiqueta.html" %}
+</body>
+</html>

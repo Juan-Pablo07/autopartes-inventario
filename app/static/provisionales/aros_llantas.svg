@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Aros y llantas">
+  <rect width="160" height="160" rx="28" fill="#ccfbf1"/>
+  <circle cx="80" cy="80" r="54" fill="#ffffff" opacity="0.55"/>
+  <!-- Rin de seis rayos -->
+  <circle cx="80" cy="80" r="40" fill="none" stroke="#0f766e" stroke-width="9"/>
+  <circle cx="80" cy="80" r="12" fill="#0f766e"/>
+  <g stroke="#0f766e" stroke-width="7" stroke-linecap="round">
+    <line x1="80" y1="68" x2="80" y2="48"/>
+    <line x1="90.4" y1="74" x2="107.7" y2="64"/>
+    <line x1="90.4" y1="86" x2="107.7" y2="96"/>
+    <line x1="80" y1="92" x2="80" y2="112"/>
+    <line x1="69.6" y1="86" x2="52.3" y2="96"/>
+    <line x1="69.6" y1="74" x2="52.3" y2="64"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inventario{% endblock %} | {{ nombre_tienda }}</title>
+  <link rel="icon" type="image/svg+xml"
+        href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-contenido">
+      <a class="marca" href="{{ url_for('inicio') }}">
+        <img class="marca-logo"
+             src="{{ url_for('static', filename='logo.svg') }}"
+             alt="">
+        <span>{{ nombre_tienda }}</span>
+      </a>
+      <nav class="menu">
+        <a href="{{ url_for('inicio') }}"
+           class="{% if request.endpoint == 'inicio' %}activo{% endif %}">Inventario</a>
+        <a href="{{ url_for('nuevo_producto') }}"
+           class="{% if request.endpoint == 'nuevo_producto' %}activo{% endif %}">Nuevo producto</a>
+        <a href="{{ url_for('stock_bajo') }}"
+           class="{% if request.endpoint == 'stock_bajo' %}activo{% endif %}">Stock bajo</a>
+        <a href="{{ url_for('etiquetas') }}"
+           class="{% if request.endpoint == 'etiquetas' %}activo{% endif %}">Imprimir etiquetas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+        <div class="mensajes">
+          {% for categoria, mensaje in mensajes %}
+            <div class="mensaje {{ categoria }}">{{ mensaje }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      {{ nombre_tienda }} · Demo de inventario · Datos locales en SQLite
+    </div>
+  </footer>
+</body>
+</html>

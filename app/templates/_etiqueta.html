@@ -1,0 +1,11 @@
+<article class="etiqueta-impresion">
+  <img class="etiqueta-impresion-logo"
+       src="{{ url_for('static', filename='logo.svg') }}"
+       alt="Logo de {{ nombre_tienda }}">
+  <div class="etiqueta-impresion-nombre">{{ producto.nombre }}</div>
+  <div class="etiqueta-impresion-sku">SKU: {{ producto.sku }}</div>
+  <img class="etiqueta-impresion-codigo"
+       src="{{ url_for('barcode_svg', sku=producto.sku) }}"
+       alt="Código de barras {{ producto.sku }}">
+  <div class="etiqueta-impresion-precio">{{ producto.precio_venta | moneda }}</div>
+</article>
